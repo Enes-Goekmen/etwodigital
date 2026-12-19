@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+.idea/
+.env
+*.log
+*.mv.db
+*.trace.db
+*.tsbuildinfo
+data/

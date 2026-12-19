@@ -1,0 +1,47 @@
+# E2 Digital
+
+Spring Boot 4.1.2 mit Java 25 und Vue 3 mit TypeScript. Die Ordner folgen dem Aufbau von Auto Ankauf, Food Order und Huqqazone.
+
+## Lokal starten
+
+In zwei PowerShell-Fenstern vom Projektordner aus starten. Java 25 als JAVA_HOME setzen und Node 26 verwenden.
+
+```powershell
+Set-Location etwodigital-core
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-25.0.5.0.3'
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
+```powershell
+Set-Location etwodigital-gui
+npm ci
+npm run dev
+```
+
+[Website](http://localhost:5173) und [Mitarbeiter-Login](http://localhost:5173/login). Vite leitet /api an 127.0.0.1:8080 weiter. Lokal legt Flyway Enes und Eray mit dem Passwort `test1234` an. Die H2-Datei liegt unter etwodigital-core/data. Das Profil local ausschließlich für lokale Entwicklung verwenden.
+
+Die Benutzernamen `enes` (Enes Gökmen) und `eray` (Eray Öztürk) funktionieren in jeder Groß- und Kleinschreibung. Über das Zahnrad neben dem Benutzernamen können beide ihr eigenes Profil bearbeiten. Für ein neues Passwort sind das aktuelle Passwort und mindestens 12 Zeichen für das neue Passwort erforderlich.
+
+## Supabase vorbereiten
+
+Ohne local-Profil starten. Umgebungsvariablen im Backend setzen, Zugangsdaten nicht einchecken.
+
+- `DB_PASSWORD` auf das Supabase-Datenbankpasswort setzen. Das Passwort wird separat übergeben und benötigt keine URL-Kodierung.
+- Der Supabase-Session-Pooler auf Port 5432 und der Projektbenutzer stehen in `etwodigital-core/src/main/resources/application.yml`. Optional mit `DB_URL` (JDBC-URL) und `DB_USER` überschreiben.
+- Flyway legt beim ersten Start im leeren Schema beide Administratoren mit dem Startpasswort `test1234` an. Beide Passwörter vor der öffentlichen Freigabe über das Zahnrad ändern.
+
+Flyway und JPA verwenden `public`. Die SQL-Migrationen liegen direkt in `src/main/resources/db/migration`. Bestehende Daten aus anderen Schemas werden nicht automatisch übernommen.
+
+Frontend und API unter derselben HTTPS-Domain betreiben, /api an Spring weiterleiten und für Vue-Routen index.html ausliefern. Die Anmeldung verwendet Spring Security, Sitzungscookies und CSRF-Schutz.
+
+## Abrechnung
+
+1. Kunden anlegen oder Anfragen in Kunden umwandeln.
+2. Verträge und Einzelkosten mit Zeitraum und Intervall erfassen. Vertragsende ist einschließlich. Die Verlängerung ist ein Merkmal, das Enddatum wird manuell gepflegt.
+3. Gemeinsame Ressourcen einmal unter Infrastruktur anlegen und unter Zuordnungen mit Kunden verbinden. Keine zusätzliche Ausgabe für dieselbe Rechnung erfassen.
+4. Bei einem Wechsel den bisherigen Zeitraum beenden und eine neue Zuordnung anlegen. Preisänderungen über eine neue Ressource mit neuem Zeitraum abbilden. Bearbeiten und Löschen wirkt rückwirkend.
+5. Die Übersicht zeigt Planwerte in Euro. Quartals-, Halbjahres- und Jahresbeträge werden auf Monate verteilt, Teilmonate nach Kalendertagen gewichtet. Einmalbeträge zählen im Startmonat. Reale Zahlungseingänge sind separat. Freie Prozente und Zeiten ohne Nutzer trägt die Agentur. Kein Ersatz für die Buchhaltung.
+
+## Prüfung und offene Punkte
+
+Im Backend `.\mvnw.cmd test` und im Frontend `npm run build` ausführen. Der Integrationstest verwendet eine eigene H2-Datenbank. Vor Veröffentlichung echte Portfolio-Inhalte, Impressum und Datenschutzhinweise ergänzen und die Supabase-Anbindung sowie Darstellung auf Zielgeräten prüfen. Anfragen werden im CRM gespeichert, es gibt keinen Mailversand.
