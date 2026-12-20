@@ -1,5 +1,7 @@
 **
 !Dockerfile
+!docker
+!docker/maven-mirror.xml
 !etwodigital-gui
 !etwodigital-gui/package.json
 !etwodigital-gui/package-lock.json
