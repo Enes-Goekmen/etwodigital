@@ -271,7 +271,12 @@ textarea {
   margin-top: 6px;
   color: white;
 }
+.privacy-link {
+  text-decoration: underline;
+  color: #79cbff;
+}
 footer {
+  flex-wrap: wrap;
   padding: 44px 0;
   border-top: 1px solid #ffffff22;
   color: #9eb0ca;

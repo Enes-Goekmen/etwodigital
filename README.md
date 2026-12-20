@@ -42,6 +42,12 @@ Frontend und API unter derselben HTTPS-Domain betreiben, /api an Spring weiterle
 4. Bei einem Wechsel den bisherigen Zeitraum beenden und eine neue Zuordnung anlegen. Preisänderungen über eine neue Ressource mit neuem Zeitraum abbilden. Bearbeiten und Löschen wirkt rückwirkend.
 5. Die Übersicht zeigt Planwerte in Euro. Quartals-, Halbjahres- und Jahresbeträge werden auf Monate verteilt, Teilmonate nach Kalendertagen gewichtet. Einmalbeträge zählen im Startmonat. Reale Zahlungseingänge sind separat. Freie Prozente und Zeiten ohne Nutzer trägt die Agentur. Kein Ersatz für die Buchhaltung.
 
+## Docker-Image veröffentlichen
+
+Nach dem Push in GitHub unter Actions den Workflow „E2 Digital Docker“ auf dem Branch `main` manuell starten. Der Build bündelt Vue und Spring Boot in einem Container auf Port 8080. Nach erfolgreichen Tests veröffentlicht der Workflow das Image unter `ghcr.io/enes-goekmen/etwodigital` mit den Tags `latest` und dem Commit-SHA.
+
+Für Coolify optional die Repository-Variable `COOLIFY_AUTO_DEPLOY=true` und die Secrets `COOLIFY_DEPLOY_WEBHOOK` und `COOLIFY_TOKEN` setzen. Das Datenbankpasswort nur als Laufzeitvariable `DB_PASSWORD` im Deployment eintragen.
+
 ## Prüfung und offene Punkte
 
-Im Backend `.\mvnw.cmd test` und im Frontend `npm run build` ausführen. Der Integrationstest verwendet eine eigene H2-Datenbank. Vor Veröffentlichung echte Portfolio-Inhalte, Impressum und Datenschutzhinweise ergänzen und die Supabase-Anbindung sowie Darstellung auf Zielgeräten prüfen. Anfragen werden im CRM gespeichert, es gibt keinen Mailversand.
+Im Backend `.\mvnw.cmd test` und im Frontend `npm run build` ausführen. Der Integrationstest verwendet eine eigene H2-Datenbank. Vor Veröffentlichung die bisherigen ODWS-Firmendaten im Impressum sowie Hosting, Speicherfristen und mögliche Drittlandübermittlungen im Datenschutztext prüfen. Anfragen werden im CRM gespeichert, es gibt keinen Mailversand.

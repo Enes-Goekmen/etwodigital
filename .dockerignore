@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!etwodigital-gui
+!etwodigital-gui/package.json
+!etwodigital-gui/package-lock.json
+!etwodigital-gui/index.html
+!etwodigital-gui/tsconfig.json
+!etwodigital-gui/vite.config.ts
+!etwodigital-gui/src
+!etwodigital-gui/src/**
+!etwodigital-gui/public
+!etwodigital-gui/public/**
+!etwodigital-core
+!etwodigital-core/pom.xml
+!etwodigital-core/src
+!etwodigital-core/src/**

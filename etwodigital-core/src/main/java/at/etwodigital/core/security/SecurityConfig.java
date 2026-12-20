@@ -19,7 +19,10 @@ public class SecurityConfig {
     }
 
     @Bean SecurityFilterChain api(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(a -> a.requestMatchers("/api/token","/api/contact","/error").permitAll()
+        return http.authorizeHttpRequests(a -> a
+                .requestMatchers("/", "/index.html", "/assets/**", "/logo.png",
+                        "/impressum", "/datenschutz", "/login", "/admin", "/admin/*").permitAll()
+                .requestMatchers("/api/token","/api/contact","/error").permitAll()
                 .anyRequest().hasRole("ADMIN"))
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,x) -> res.setStatus(401)))
             .formLogin(f -> f.loginProcessingUrl("/api/login")

@@ -68,10 +68,11 @@ async function submit(e: Event) {
       </header>
       <div class="hero wrap">
         <small><i /> Freie Kapazitäten für neue Projekte</small>
-        <h1>Zwei Köpfe.<br /><em>Eine Vision.</em></h1>
+        <h1>Wir bauen<br /><em>Marken auf.</em></h1>
         <p>
-          Wir sind Enes und Eray. Wir entwickeln Websites, Software und Videos,
-          die deine Marke sichtbar machen.
+          Wir sind E2 Digital, deine Digitalagentur aus Wien. Wir gestalten
+          Marken, entwickeln Websites und Software und produzieren Videos, die
+          im Gedächtnis bleiben.
         </p>
         <div class="actions">
           <a class="pill" href="#kontakt">Projekt starten <span>↗</span></a
@@ -97,11 +98,12 @@ async function submit(e: Event) {
     <section class="wrap split" id="agentur">
       <div>
         <small>02 &nbsp; Über uns</small>
-        <h2>Enes & Eray.</h2>
+        <h2>Wir sind<br />E2 Digital.</h2>
         <p>
-          Zwei Entwickler, zwei E im Namen. Bei E2 Digital sprichst du direkt
-          mit den Gründern. Wir planen mit dir, setzen selbst um und bleiben
-          auch nach dem Launch erreichbar.
+          Bei uns arbeiten Strategie, Design, Entwicklung und Produktion von
+          Anfang an zusammen. Wir planen mit dir, wie aus dem ersten Kontakt auf
+          Social Media eine Anfrage auf deiner Website wird. Nach dem Launch
+          schauen wir gemeinsam, was funktioniert und wo wir nachbessern können.
         </p>
       </div>
       <img src="/logo.png" alt="E2 Digital" />
@@ -168,15 +170,24 @@ async function submit(e: Event) {
         </label>
         <label class="wide"
           ><input type="checkbox" required /> Ich bin mit der Speicherung meiner
-          Angaben zur Bearbeitung der Anfrage einverstanden.</label
+          Angaben zur Bearbeitung der Anfrage einverstanden.
+          <RouterLink
+            class="privacy-link"
+            to="/datenschutz"
+            target="_blank"
+            rel="noopener"
+            >Datenschutzerklärung</RouterLink
+          ></label
         >
         <button :disabled="busy" class="pill wide">Anfrage senden ↗</button>
         <div class="wide" role="status">{{ message }}</div>
       </form>
     </section>
     <footer class="wrap">
-      <Logo /><a href="#kontakt">Kontakt</a
-      ><RouterLink to="/login">Mitarbeiter-Login ↗</RouterLink>
+      <Logo /><a href="#kontakt">Kontakt</a>
+      <RouterLink to="/impressum">Impressum</RouterLink>
+      <RouterLink to="/datenschutz">Datenschutz</RouterLink>
+      <RouterLink to="/login">Mitarbeiter-Login ↗</RouterLink>
     </footer>
   </main>
 </template>

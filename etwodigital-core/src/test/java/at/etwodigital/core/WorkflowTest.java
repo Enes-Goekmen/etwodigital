@@ -27,6 +27,13 @@ class WorkflowTest {
            .andExpect(status().isOk());
     }
 
+    @Test void frontendRoutes() throws Exception {
+        for (String path : new String[]{"/", "/impressum", "/datenschutz", "/login", "/admin/dashboard"}) {
+            api.perform(get(path)).andExpect(status().isOk()).andExpect(forwardedUrl("/index.html"));
+        }
+        api.perform(get("/api/inquiry")).andExpect(status().isUnauthorized());
+    }
+
     @Test void profile() throws Exception {
         api.perform(post("/api/login").session(session).with(csrf()).param("username","ERaY").param("password","test1234"))
             .andExpect(status().isNoContent());
