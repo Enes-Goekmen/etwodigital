@@ -1,6 +1,18 @@
 * {
   box-sizing: border-box;
 }
+.contact-feedback {
+  padding: 16px 18px;
+  border: 1px solid #8e4653;
+  border-radius: 12px;
+  background: #351d2b;
+  color: #ffd1d7;
+}
+.contact-feedback.contact-success {
+  border-color: #287b68;
+  background: #15362f;
+  color: #c1f5e4;
+}
 html {
   scroll-behavior: smooth;
   color-scheme: dark;

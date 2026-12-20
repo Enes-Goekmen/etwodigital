@@ -77,6 +77,8 @@ onUnmounted(() => {
           in unserem Kundensystem, um deine Anfrage zu beantworten. Ohne diese
           Angaben können wir das Formular nicht absenden. Unternehmen,
           Telefonnummer, gewünschte Leistung und Budget sind freiwillig.
+          Über unseren E-Mail-Dienst World4You senden wir dir eine automatische
+          Empfangsbestätigung und benachrichtigen unser Team über deine Anfrage.
         </p>
         <p>
           Die Verarbeitung beruht auf deiner Einwilligung nach Art. 6 Abs. 1

@@ -4,6 +4,23 @@
   padding: 1px;
   color: #dfeafa;
 }
+.inquiry-count { margin-left: 6px; }
+.crm .badge.mail-sent { background: #153f36; color: #a4f0d7; }
+.crm .badge.mail-failed { background: #512932; color: #ffd1d7; }
+.crm .badge.mail-pending { background: #43391d; color: #ffe5a0; }
+.inquiry-mail-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  align-items: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #2d405f;
+  background: #101b30;
+  border-radius: 12px;
+}
+.inquiry-mail-detail > div { display: grid; gap: 6px; justify-items: start; }
+.inquiry-mail-detail small { color: #9eb2d0; }
+.inquiry-mail-detail p { grid-column: 1 / -1; font-size: 13px; }
 .login {
   margin: 12vh auto;
   width: min(90%, 420px);

@@ -48,6 +48,23 @@ Nach dem Push in GitHub unter Actions den Workflow „E2 Digital Docker“ auf d
 
 Für Coolify optional die Repository-Variable `COOLIFY_AUTO_DEPLOY=true` und die Secrets `COOLIFY_DEPLOY_WEBHOOK` und `COOLIFY_TOKEN` setzen. Das Datenbankpasswort nur als Laufzeitvariable `DB_PASSWORD` im Deployment eintragen.
 
+## Kontaktformular und SMTP
+
+In Coolify am Backend-Container als Laufzeitvariablen setzen:
+
+```env
+SPRING_MAIL_HOST=smtp.world4you.com
+SPRING_MAIL_PORT=587
+SPRING_MAIL_USERNAME=office@etwodigital.at
+SPRING_MAIL_PASSWORD=<Postfachpasswort>
+```
+
+Die Anwendung verwendet SMTP-Authentifizierung und verpflichtendes STARTTLS. Das Passwort nicht im Repository, in der Build-Konfiguration oder im Frontend speichern. Optional lässt sich das interne Empfangspostfach über `APP_CONTACT_MAIL_OFFICE_ADDRESS` ändern (Standard: `office@etwodigital.at`).
+
+Kontaktanfragen werden zuerst in der Datenbank erfasst. Flyway V3 ergänzt zwei unabhängige Versandstatus; der Worker verarbeitet ausstehende Nachrichten regelmäßig, ohne den HTTP-Request aufzuhalten. Neue Website-Anfragen erzeugen eine interne Benachrichtigung mit Reply-To der anfragenden Person sowie eine HTML-Empfangsbestätigung mit Textalternative und Anfragenummer. Vorhandene und manuell angelegte CRM-Anfragen lösen keinen nachträglichen Mailversand aus. Der Versandstatus im CRM zeigt die SMTP-Übergabe, keine Bestätigung der Zustellung ins Postfach. Bei Fehlern oder unklarem Versand wird nicht automatisch erneut gesendet, um doppelte E-Mails zu vermeiden. Fehlende SMTP-Konfiguration lässt die Nachrichten ausstehend. Die Anwendung begrenzt Kontaktformular-Anfragen pro Empfänger, Verbindungsadresse und global im Arbeitsspeicher (pro Instanz); hinter einem Proxy können mehrere Besucher dieselbe Verbindungsadresse teilen.
+
+Das lokale Profil deaktiviert den Hintergrundversand standardmäßig. Für einen bewussten lokalen SMTP-Test mit einem Testpostfach `APP_CONTACT_MAIL_WORKER_ENABLED=true` und die SMTP-Variablen setzen. Nach dem Produktions-Deployment eine eigene Testanfrage absenden, beide Postfächer prüfen und im CRM kontrollieren, dass beide Versandstatus auf „Gesendet“ wechseln. Bei Bedarf die SPF-, DKIM- und DMARC-Konfiguration beim Domain-/Mailanbieter prüfen.
+
 ## Prüfung und offene Punkte
 
-Im Backend `.\mvnw.cmd test` und im Frontend `npm run build` ausführen. Der Integrationstest verwendet eine eigene H2-Datenbank. Vor Veröffentlichung die bisherigen ODWS-Firmendaten im Impressum sowie Hosting, Speicherfristen und mögliche Drittlandübermittlungen im Datenschutztext prüfen. Anfragen werden im CRM gespeichert, es gibt keinen Mailversand.
+Im Backend `.\mvnw.cmd test` und im Frontend `npm run build` ausführen. Die Integrationstests verwenden eigene H2-Datenbanken und einen simulierten SMTP-Versand; dabei werden keine echten E-Mails verschickt. Vor Veröffentlichung die bisherigen ODWS-Firmendaten im Impressum sowie Hosting, Speicherfristen und mögliche Drittlandübermittlungen im Datenschutztext prüfen.

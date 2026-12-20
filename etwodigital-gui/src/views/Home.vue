@@ -32,20 +32,28 @@ const services = [
 const api = useSession(),
   busy = ref(false),
   message = ref(""),
+  submitted = ref(false),
   menu = ref(false);
 async function submit(e: Event) {
   const form = e.target as HTMLFormElement;
+  if (busy.value) return;
   busy.value = true;
+  submitted.value = false;
+  message.value = "";
   try {
-    await api.api("contact", "POST", {
-      ...Object.fromEntries(new FormData(form)),
-      consent: true,
+    const data = new FormData(form);
+    const receipt = await api.api("contact", "POST", {
+      ...Object.fromEntries(data),
+      consent: data.get("consent") === "on",
     });
     form.reset();
-    message.value = "Danke! Deine Anfrage ist bei uns angekommen.";
-  } catch {
+    submitted.value = true;
+    message.value = `Danke! Deine Anfrage #${receipt.id} ist bei uns angekommen. Wir melden uns persönlich bei dir.`;
+  } catch (e) {
     message.value =
-      "Senden fehlgeschlagen. Bitte prüfe deine Angaben und versuche es erneut.";
+      e instanceof Error && e.message.startsWith("Zu viele Anfragen")
+        ? e.message
+        : "Senden fehlgeschlagen. Bitte prüfe deine Angaben und versuche es erneut.";
   } finally {
     busy.value = false;
   }
@@ -141,6 +149,7 @@ async function submit(e: Event) {
         <h2>Was hast<br />du <em>vor?</em></h2>
       </div>
       <form @submit.prevent="submit" class="grid">
+        <div hidden aria-hidden="true"><label>Website<input name="websiteUrl" tabindex="-1" autocomplete="off" maxlength="255" /></label></div>
         <label
           >Name *<input
             name="contact"
@@ -169,7 +178,7 @@ async function submit(e: Event) {
           />
         </label>
         <label class="wide"
-          ><input type="checkbox" required /> Ich bin mit der Speicherung meiner
+          ><input type="checkbox" name="consent" required /> Ich bin mit der Speicherung meiner
           Angaben zur Bearbeitung der Anfrage einverstanden.
           <RouterLink
             class="privacy-link"
@@ -180,7 +189,7 @@ async function submit(e: Event) {
           ></label
         >
         <button :disabled="busy" class="pill wide">Anfrage senden ↗</button>
-        <div class="wide" role="status">{{ message }}</div>
+        <div v-if="message" class="wide contact-feedback" :class="{ 'contact-success': submitted }" :role="submitted ? 'status' : 'alert'">{{ message }}</div>
       </form>
     </section>
     <footer class="wrap">

@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -14,13 +15,25 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import at.etwodigital.core.service.MonthlyService;
 import java.time.YearMonth;
 
-@SpringBootTest(properties="spring.datasource.url=jdbc:h2:mem:test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1")
+@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1", "spring.mail.host=smtp.world4you.com", "spring.mail.port=587", "spring.mail.username=office@etwodigital.at", "spring.mail.password=test-only"})
 @ActiveProfiles("local")
 @AutoConfigureMockMvc
 class WorkflowTest {
     @Autowired MockMvc api;
     @Autowired MonthlyService monthly;
+    @Autowired JavaMailSenderImpl smtp;
     MockHttpSession session = new MockHttpSession();
+
+    @Test void smtpSettings() {
+        assertEquals("smtp.world4you.com", smtp.getHost());
+        assertEquals(587, smtp.getPort());
+        assertEquals("office@etwodigital.at", smtp.getUsername());
+        assertEquals("true", smtp.getJavaMailProperties().getProperty("mail.smtp.auth"));
+        assertEquals("true", smtp.getJavaMailProperties().getProperty("mail.smtp.starttls.enable"));
+        assertEquals("true", smtp.getJavaMailProperties().getProperty("mail.smtp.starttls.required"));
+        assertEquals("true", smtp.getJavaMailProperties().getProperty("mail.smtp.ssl.checkserveridentity"));
+        assertEquals("5000", smtp.getJavaMailProperties().getProperty("mail.smtp.connectiontimeout"));
+    }
 
     void create(String path, String json) throws Exception {
         api.perform(post("/api/"+path).session(session).with(csrf()).contentType("application/json").content(json))

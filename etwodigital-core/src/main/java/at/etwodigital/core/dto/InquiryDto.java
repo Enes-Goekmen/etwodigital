@@ -1,6 +1,7 @@
 package at.etwodigital.core.dto;
 
 import at.etwodigital.core.dto.Options.*;
+import at.etwodigital.core.entity.MailStatus;
 import java.math.BigDecimal;
 import java.time.*;
 import jakarta.validation.constraints.*;
@@ -14,4 +15,6 @@ public record InquiryDto(Long id, Instant createdAt,
     @Size(max=255) String budget,
     @NotBlank @Size(max=4000) String notes,
     @NotNull Stage status,
-    Long customerId) {}
+    Long customerId,
+    MailStatus officeMailStatus,
+    MailStatus confirmationMailStatus) {}

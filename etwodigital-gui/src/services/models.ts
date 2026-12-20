@@ -62,6 +62,9 @@ export const pages: Record<string, string> = {
   assignment: "Zuordnungen",
 };
 export const labels: Record<string, string> = {
+  createdAt: "Eingang",
+  officeMailStatus: "Interne E-Mail",
+  confirmationMailStatus: "Bestätigung",
   company: "Unternehmen",
   contact: "Ansprechpartner",
   email: "E-Mail",

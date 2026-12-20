@@ -19,7 +19,12 @@ public record BaseService<E extends BaseEntity,D>(BaseRepository<E> repo, BaseMa
             E previous = repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
             row.id = id;
             row.createdAt = previous.createdAt;
-            if (previous instanceof Inquiry old && row instanceof Inquiry next) next.customerId = old.customerId;
+            if (previous instanceof Inquiry old && row instanceof Inquiry next) {
+                next.customerId = old.customerId;
+                next.submissionEmail = old.submissionEmail;
+                next.officeMailStatus = old.officeMailStatus;
+                next.confirmationMailStatus = old.confirmationMailStatus;
+            }
         }
         checks.validate(row);
         return mapper.toDto(repo.saveAndFlush(row));

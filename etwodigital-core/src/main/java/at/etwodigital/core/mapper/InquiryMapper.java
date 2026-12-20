@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class InquiryMapper implements BaseMapper<Inquiry, InquiryDto> {
     public InquiryDto toDto(Inquiry row) {
-        return new InquiryDto(row.id, row.createdAt, row.contact, row.company, row.email, row.phone, row.interests, row.budget, row.notes, row.status, row.customerId);
+        return new InquiryDto(row.id, row.createdAt, row.contact, row.company, row.email, row.phone, row.interests, row.budget, row.notes, row.status, row.customerId, row.officeMailStatus, row.confirmationMailStatus);
     }
 
     public Inquiry toEntity(InquiryDto dto) {

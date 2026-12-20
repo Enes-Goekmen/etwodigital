@@ -26,6 +26,7 @@ export const useSession = defineStore("session", {
         throw Error("Bitte Zugangsdaten prüfen und erneut anmelden.");
       }
       const content = await response.text();
+      if (response.status === 429) throw Error("Zu viele Anfragen. Bitte versuche es später erneut.");
       if (!response.ok)
         throw Error(
           content && !content.startsWith("{") && content.length < 120

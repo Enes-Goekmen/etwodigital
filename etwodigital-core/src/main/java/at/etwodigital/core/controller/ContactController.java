@@ -4,6 +4,9 @@ import at.etwodigital.core.dto.*;
 import at.etwodigital.core.dto.Options.*;
 import at.etwodigital.core.entity.*;
 import at.etwodigital.core.repository.*;
+import at.etwodigital.core.service.ContactRateLimiter;
+import at.etwodigital.core.service.EmailService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -17,9 +20,11 @@ import java.util.Map;
 public class ContactController {
     private final InquiryRepository inquiries;
     private final CustomerRepository customers;
-    public ContactController(InquiryRepository inquiries, CustomerRepository customers) {
+    private final ContactRateLimiter limiter;
+    public ContactController(InquiryRepository inquiries, CustomerRepository customers, ContactRateLimiter limiter) {
         this.inquiries = inquiries;
         this.customers = customers;
+        this.limiter = limiter;
     }
 
     @GetMapping("/token")
@@ -30,20 +35,27 @@ public class ContactController {
     public record Contact(@NotBlank @Size(max=255) String contact, @Size(max=255) String company,
         @NotBlank @Email @Size(max=255) String email, @Size(max=255) String phone,
         @Size(max=255) String interests, @Size(max=255) String budget,
-        @NotBlank @Size(max=4000) String notes, @AssertTrue boolean consent) {}
+        @NotBlank @Size(max=4000) String notes, @AssertTrue boolean consent,
+        @Size(max=255) String websiteUrl) {}
 
     @PostMapping("/contact")
-    public void receive(@Valid @RequestBody Contact data) {
+    public Map<String,Long> receive(@Valid @RequestBody Contact data, HttpServletRequest request) {
+        if (data.websiteUrl() != null && !data.websiteUrl().isBlank()) throw new IllegalArgumentException("Anfrage konnte nicht verarbeitet werden.");
+        String email = EmailService.validateAddress(data.email());
+        limiter.accept(email, request.getRemoteAddr());
         var row = new Inquiry();
         row.contact = data.contact();
         row.company = data.company();
-        row.email = data.email();
+        row.email = email;
+        row.submissionEmail = email;
+        row.officeMailStatus = MailStatus.PENDING;
+        row.confirmationMailStatus = MailStatus.PENDING;
         row.phone = data.phone();
         row.interests = data.interests();
         row.budget = data.budget();
         row.notes = data.notes();
         row.status = Stage.Neu;
-        inquiries.save(row);
+        return Map.of("id", inquiries.save(row).id);
     }
 
     @PostMapping("/inquiry/{id}/convert") @Transactional

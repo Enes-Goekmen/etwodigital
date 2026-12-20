@@ -18,4 +18,10 @@ public class Inquiry extends BaseEntity {
     @Enumerated(EnumType.STRING)
     public Stage status;
     public Long customerId;
+    @Column(updatable=false)
+    public String submissionEmail;
+    @Enumerated(EnumType.STRING) @Column(updatable=false, length=30)
+    public MailStatus officeMailStatus;
+    @Enumerated(EnumType.STRING) @Column(updatable=false, length=30)
+    public MailStatus confirmationMailStatus;
 }

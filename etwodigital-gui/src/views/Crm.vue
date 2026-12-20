@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, watch } from "vue";
+import { computed, ref, onMounted, onUnmounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Logo from "../components/Logo.vue";
 import ProfileSettings from "../components/ProfileSettings.vue";
 import Finance from "../components/Finance.vue";
+import ConfirmationToast from "../components/ConfirmationToast.vue";
 const profile = ref({ firstName: "", lastName: "" });
 import { useSession } from "../services/api";
 import {
@@ -32,6 +33,7 @@ const month = ref(today.slice(0, 7)),
 const modal = ref<HTMLDialogElement>(),
   draft = ref<Row>({}),
   selected = ref(0);
+const confirmation = ref<InstanceType<typeof ConfirmationToast>>();
 const entries = computed(() =>
   (db.value[page.value] || []).filter((row) =>
     Object.keys(row).some((k) =>
@@ -71,7 +73,7 @@ const singular: Record<string, string> = {
 };
 const columns = computed(
   () =>
-    fields[page.value]?.filter(
+    page.value === "inquiry" ? ["createdAt", "contact", "company", "email", "interests", "status", "officeMailStatus", "confirmationMailStatus"] : fields[page.value]?.filter(
       (k) =>
         ![
           "notes",
@@ -95,12 +97,22 @@ const costRows = computed(() =>
 const newRequests = computed(
   () => db.value.inquiry?.filter((r) => r.status === "Neu").length || 0,
 );
+const currentInquiry = computed(() => db.value.inquiry?.find((r) => r.id === draft.value.id) ?? draft.value);
+const mailLabels: Record<string, string> = { PENDING: "Ausstehend", SENDING: "Wird gesendet", SENT: "Gesendet", FAILED: "Versand prüfen" };
+function isMailStatus(key: string) {
+  return key === "officeMailStatus" || key === "confirmationMailStatus";
+}
+function mailClass(value: string) {
+  return value === "SENT" ? "mail-sent" : value === "FAILED" ? "mail-failed" : value ? "mail-pending" : "";
+}
 async function openCost(source: string, id: number) {
   const row = db.value[source]?.find((r) => r.id === id);
   await router.push("/admin/" + source);
   if (row) edit(row);
 }
 function format(key: string, v: any): string {
+  if (isMailStatus(key)) return mailLabels[v] || "–";
+  if (key === "createdAt") return v ? new Intl.DateTimeFormat("de-AT", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Vienna" }).format(new Date(v)) : "–";
   if (key === "customerId")
     return customers.value.find((c) => c.id === v)?.company || "Agentur";
   if (key === "infrastructureId")
@@ -129,6 +141,9 @@ async function load() {
   db.value = Object.fromEntries(rows);
   await report();
 }
+async function refreshInquiries() {
+  db.value.inquiry = await session.api("inquiry");
+}
 async function report() {
   if (month.value) totals.value = await session.api("dashboard/" + month.value);
 }
@@ -142,12 +157,22 @@ async function start() {
   profile.value = await session.api("profile");
   await load();
 }
-onMounted(() => run(start));
+let inquiryPoll: number | undefined;
+onMounted(() => {
+  run(start);
+  inquiryPoll = window.setInterval(() => {
+    if (session.user && ready.value && !busy.value && !document.hidden && ["inquiry", "dashboard"].includes(page.value))
+      refreshInquiries().catch(() => { /* Manual refresh reports errors. */ });
+  }, 15000);
+});
+onUnmounted(() => window.clearInterval(inquiryPoll));
 watch(page, () => {
   query.value = "";
   selected.value = 0;
+  confirmation.value?.dismiss();
   modal.value?.close();
   error.value = "";
+  if (session.user && ready.value && !busy.value && ["inquiry", "dashboard"].includes(page.value)) run(refreshInquiries);
 });
 function login(e: Event) {
   const data = new FormData(e.target as HTMLFormElement);
@@ -204,21 +229,27 @@ const percentage = computed(
     resources.value.find((r) => r.id === draft.value.infrastructureId)?.mode ===
     "Prozentual",
 );
-function save(remove = false) {
+async function save(remove = false) {
+  if (busy.value) return;
+  const targetPage = page.value;
   const id = draft.value.id;
-  if (
-    remove &&
-    !confirm(
-      "Eintrag dauerhaft löschen? Auch frühere Monatswerte können sich ändern.",
-    )
-  )
-    return;
+  if (remove) {
+    if (!id) return;
+    const name = draft.value.company || draft.value.title || draft.value.contact;
+    const accepted = await confirmation.value?.ask({
+      title: `${singular[targetPage]} #${id} löschen?`,
+      message: `${name ? `„${name}“ wird` : "Dieser Eintrag wird"} dauerhaft gelöscht. ${targetPage === "inquiry" ? "Das kann nicht rückgängig gemacht werden." : "Auch frühere Monatswerte können sich ändern."}`,
+      confirmLabel: "Endgültig löschen",
+      destructive: true,
+    });
+    if (!accepted || busy.value || !session.user || page.value !== targetPage || draft.value.id !== id || !modal.value?.open) return;
+  }
   run(async () => {
     const data = { ...draft.value };
     for (const k of ["endDate", "percent"]) if (data[k] === "") data[k] = null;
     if (page.value === "assignment" && !percentage.value) data.percent = null;
     await session.api(
-      page.value + (id ? "/" + id : ""),
+      targetPage + (id ? "/" + id : ""),
       remove ? "DELETE" : id ? "PUT" : "POST",
       remove ? undefined : data,
     );
@@ -270,7 +301,7 @@ function convert() {
           v-for="(label, k) in pages"
           :to="'/admin/' + k"
           :key="k"
-          >{{ label }}</RouterLink
+          >{{ label }} <span v-if="k === 'inquiry' && newRequests" class="badge inquiry-count">{{ newRequests }}</span></RouterLink
         >
         <ProfileSettings v-model="profile" />
         <button style="margin-top: 0" @click="logout">Abmelden</button>
@@ -281,6 +312,7 @@ function convert() {
         </p>
         <div class="toolbar">
           <h2>{{ pages[page] }}</h2>
+          <button v-if="page === 'inquiry'" class="edit-row" :disabled="busy" @click="run(refreshInquiries)">Aktualisieren</button>
           <div class="year-switch" v-if="page === 'finance'">
             <button aria-label="Vorjahr" :disabled="year <= 1" @click="year--">
               ‹
@@ -443,7 +475,8 @@ function convert() {
                     <td>#{{ row.id }}</td>
                     <td v-for="k in columns" :key="k">
                       <span
-                        :class="{ badge: k === 'status' || k === 'cycle' }"
+                        :class="[isMailStatus(k) ? mailClass(row[k]) : '', { badge: k === 'status' || k === 'cycle' || (isMailStatus(k) && row[k]) }]"
+                        :title="isMailStatus(k) && row[k] === 'FAILED' ? 'Versand fehlgeschlagen oder nicht eindeutig bestätigt. Bitte prüfen.' : undefined"
                         >{{ format(k, row[k]) }}</span
                       >
                     </td>
@@ -497,6 +530,7 @@ function convert() {
           </article>
         </template>
       </div>
+      <ConfirmationToast ref="confirmation" />
       <dialog ref="modal" class="editor" aria-labelledby="editor-heading">
         <form @submit.prevent="save()">
           <div class="toolbar">
@@ -511,6 +545,13 @@ function convert() {
             </div>
             <button type="button" @click="modal?.close()">Schließen ×</button>
           </div>
+          <section v-if="page === 'inquiry' && draft.id" class="inquiry-mail-detail">
+            <div><small>Eingegangen</small><strong>{{ format('createdAt', draft.createdAt) }}</strong></div>
+            <div><small>Interne E-Mail</small><span :class="['badge', mailClass(currentInquiry.officeMailStatus)]">{{ format('officeMailStatus', currentInquiry.officeMailStatus) }}</span></div>
+            <div><small>Empfangsbestätigung</small><span :class="['badge', mailClass(currentInquiry.confirmationMailStatus)]">{{ format('confirmationMailStatus', currentInquiry.confirmationMailStatus) }}</span></div>
+            <p v-if="currentInquiry.officeMailStatus === 'FAILED' || currentInquiry.confirmationMailStatus === 'FAILED'" class="wide">Die Anfrage wurde gespeichert. Bitte prüfe den E-Mail-Versand.</p>
+            <p v-else-if="!currentInquiry.officeMailStatus && !currentInquiry.confirmationMailStatus" class="wide">Für diese Anfrage wurde kein automatischer Mailversand vermerkt.</p>
+          </section>
           <div class="grid">
             <p class="wide tip" v-if="page === 'expense'">
               Ohne Kunden zählt diese Ausgabe zu den Agenturkosten.
