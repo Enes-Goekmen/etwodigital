@@ -95,9 +95,9 @@ async function save(event: Event) {
               name="newPassword"
               v-model="password"
               autocomplete="new-password"
-              minlength="12"
+              minlength="8"
               maxlength="72"
-              placeholder="Mindestens 12 Zeichen"
+              placeholder="Mindestens 8 Zeichen"
           /></label>
           <label
             >Passwort wiederholen<input

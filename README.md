@@ -20,7 +20,7 @@ npm run dev
 
 [Website](http://localhost:5173) und [Mitarbeiter-Login](http://localhost:5173/login). Vite leitet /api an 127.0.0.1:8080 weiter. Lokal legt Flyway Enes und Eray mit dem Passwort `test1234` an. Die H2-Datei liegt unter etwodigital-core/data. Das Profil local ausschließlich für lokale Entwicklung verwenden.
 
-Die Benutzernamen `enes` (Enes Gökmen) und `eray` (Eray Öztürk) funktionieren in jeder Groß- und Kleinschreibung. Über das Zahnrad neben dem Benutzernamen können beide ihr eigenes Profil bearbeiten. Für ein neues Passwort sind das aktuelle Passwort und mindestens 12 Zeichen für das neue Passwort erforderlich.
+Die Benutzernamen `enes` (Enes Gökmen) und `eray` (Eray Öztürk) funktionieren in jeder Groß- und Kleinschreibung. Über das Zahnrad neben dem Benutzernamen können beide ihr eigenes Profil bearbeiten. Für ein neues Passwort sind das aktuelle Passwort und mindestens 8 Zeichen für das neue Passwort erforderlich.
 
 ## Supabase vorbereiten
 

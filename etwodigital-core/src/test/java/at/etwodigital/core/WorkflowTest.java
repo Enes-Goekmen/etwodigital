@@ -53,15 +53,17 @@ class WorkflowTest {
         api.perform(get("/api/profile").session(session)).andExpect(jsonPath("$.firstName").value("Eray"))
             .andExpect(jsonPath("$.lastName").value("Öztürk"));
         String change = """
-            {"firstName":"E.","lastName":"Öztürk","currentPassword":"%s","newPassword":"MeinNeuesPasswort!"}
+            {"firstName":"E.","lastName":"Öztürk","currentPassword":"%s","newPassword":"Neu1234!"}
             """;
         api.perform(put("/api/profile").session(session).with(csrf()).contentType("application/json")
             .content(change.formatted("falsch"))).andExpect(status().isBadRequest());
         api.perform(put("/api/profile").session(session).with(csrf()).contentType("application/json")
+            .content(change.formatted("test1234").replace("Neu1234!", "Neu1234"))).andExpect(status().isBadRequest());
+        api.perform(put("/api/profile").session(session).with(csrf()).contentType("application/json")
             .content(change.formatted("test1234"))).andExpect(status().isOk()).andExpect(jsonPath("$.firstName").value("E."));
         api.perform(post("/api/login").with(csrf()).param("username","eray").param("password","test1234"))
             .andExpect(status().isUnauthorized());
-        api.perform(post("/api/login").with(csrf()).param("username","eray").param("password","MeinNeuesPasswort!"))
+        api.perform(post("/api/login").with(csrf()).param("username","eray").param("password","Neu1234!"))
             .andExpect(status().isNoContent());
     }
 

@@ -31,8 +31,8 @@ public class ProfileService {
     public Profile update(String username, Change change) {
         if (change.newPassword() != null && !change.newPassword().isEmpty()) {
             String next = change.newPassword();
-            if (next.isBlank() || next.length() < 12 || next.getBytes(StandardCharsets.UTF_8).length > 72)
-                throw new IllegalArgumentException("Neues Passwort muss mindestens 12 Zeichen und maximal 72 Bytes haben.");
+            if (next.isBlank() || next.length() < 8 || next.getBytes(StandardCharsets.UTF_8).length > 72)
+                throw new IllegalArgumentException("Neues Passwort muss mindestens 8 Zeichen und maximal 72 Bytes haben.");
             String hash = db.queryForObject("select password_hash from public.staff where username=? for update",
                     String.class, username);
             if (change.currentPassword() == null || !encoder.matches(change.currentPassword(), hash))
