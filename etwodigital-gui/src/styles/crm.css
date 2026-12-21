@@ -53,8 +53,8 @@ aside button {
   color: #a6b6cc;
   text-align: left;
 }
-aside a.router-link-active,
-aside a:hover {
+aside a:not(.logo).router-link-active,
+aside a:not(.logo):hover {
   background: #152a50;
   color: #fff;
 }

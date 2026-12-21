@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onUnmounted, watchEffect } from "vue";
-import Logo from "../components/Logo.vue";
+import "../landing/font.css";
 import source from "../impressum.txt?raw";
 
 const props = defineProps<{ imprint?: boolean }>();
@@ -17,12 +17,15 @@ onUnmounted(() => {
 
 <template>
   <main class="legal">
-    <header class="wrap">
-      <Logo /><RouterLink to="/">← Zur Startseite</RouterLink>
+    <header class="legal-header">
+      <RouterLink to="/" class="legal-logo" aria-label="e2 Digital"><span aria-hidden="true"></span>digital</RouterLink>
+      <RouterLink to="/" class="legal-back">Zur Startseite <b>↗</b></RouterLink>
     </header>
-    <article>
-      <small>E2 DIGITAL</small>
+    <div class="legal-hero">
+      <span class="legal-chip">e2 Digital · Rechtliches</span>
       <h1>{{ imprint ? "Impressum" : "Datenschutz" }}</h1>
+    </div>
+    <article>
       <template v-if="imprint">
         <template v-for="(line, index) in lines" :key="index">
           <h2 v-if="line.startsWith('Kontaktdaten des')">{{ line }}</h2>
@@ -121,52 +124,160 @@ onUnmounted(() => {
         </p>
       </template>
     </article>
-    <footer class="wrap">
-      <Logo /><RouterLink to="/impressum">Impressum</RouterLink
-      ><RouterLink to="/datenschutz">Datenschutz</RouterLink
-      ><RouterLink to="/#kontakt">Kontakt</RouterLink>
+    <footer class="legal-footer">
+      <RouterLink to="/" class="legal-logo" aria-label="e2 Digital"><span aria-hidden="true"></span>digital</RouterLink>
+      <div class="legal-links"><RouterLink to="/impressum">Impressum</RouterLink>
+      <RouterLink to="/datenschutz">Datenschutz</RouterLink>
+      <RouterLink to="/#kontakt">Kontakt</RouterLink></div>
     </footer>
   </main>
 </template>
 
 <style scoped>
 .legal {
-  background:
-    radial-gradient(ellipse at 86% 0%, #123360, transparent 36%), #050914;
+  --page: #f3f6f9;
+  --ink: #12294b;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.55 E2LandingInter, Arial, sans-serif;
+  letter-spacing: -.025em;
+  color-scheme: light;
+  position: relative;
+  overflow: clip;
 }
-article {
-  width: min(88%, 760px);
-  margin: clamp(36px, 7vw, 100px) auto;
+.legal-header {
+  position: absolute;
+  z-index: 1;
+  gap: 8px;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1120px, 92%);
+  padding: 8px 9px 8px 21px;
+  color: white;
+  background: linear-gradient(115deg,#273853a8,#192e52b8);
+  backdrop-filter: blur(25px);
+  border: 1px solid #ffffff38;
+  border-radius: 60px;
+  box-shadow: 0 8px 28px #00133b14;
 }
-h1 {
-  font-size: clamp(40px, 7vw, 84px);
-  margin: 14px 0 42px;
+.legal-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 680;
+  letter-spacing: -.065em;
+  color: white;
+  text-decoration: none;
 }
-h2 {
-  font-size: clamp(22px, 3vw, 30px);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin: 38px 0 14px;
+.legal-logo span {
+  display: inline-block;
+  flex: none;
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 23%;
+  background: url(/landing/asset-01.png) 22.35% 50% / 500% auto;
+  box-shadow: 0 6px 22px #327cfe42;
 }
-p {
-  font-size: 17px;
-  color: #c2cee0;
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 19px;
+  border-radius: 40px;
+  background: #fff;
+  color: #0a1a39;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-hero {
+  padding: clamp(130px, 17vw, 220px) 5% clamp(65px, 8vw, 110px);
+  text-align: center;
+  color: white;
+  background: radial-gradient(ellipse at 85% 4%,#42bbf8a6,transparent 58%),radial-gradient(ellipse at 20% 14%,#3e5bda,transparent 62%),linear-gradient(145deg,#04102e,#1359bb 68%,#cfe4ff);
+}
+.legal-chip {
+  display: inline-block;
+  padding: 7px 15px;
+  border-radius: 40px;
+  background: #ffffff19;
+  border: 1px solid #ffffff46;
+  color: #e8f4ff;
+  font-weight: 550;
+  font-size: 13px;
+}
+.legal h1 {
+  font-size: clamp(min(11vw, 45px), 7vw, 85px);
+  line-height: 1.03;
+  font-weight: 580;
+  letter-spacing: -.07em;
+  margin: 20px 0 0;
+  color: white;
+}
+.legal article {
+  width: min(calc(100% - 32px), 900px);
+  margin: clamp(32px, 5vw, 80px) auto;
+  padding: clamp(24px, 5vw, 62px);
+  border: 1px solid #dbe3ec;
+  border-radius: 30px;
+  box-shadow: 0 10px 32px #244e880a;
+  background: #fff;
+}
+.legal h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  margin: 32px 0 14px;
+  color: #102a51;
+}
+.legal article > h2:first-child { margin-top: 0; }
+.legal article p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #445f80;
+  margin: 0 0 12px;
   overflow-wrap: anywhere;
 }
-.lead {
-  margin-bottom: 28px;
+.legal article p.lead { margin-bottom: 24px; }
+.legal article p.brand { font-weight: 650; color: #102a51; }
+.legal article a { color: #1f5fd6; text-decoration: underline; text-underline-offset: 3px; }
+.legal-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 0;
+  padding: 45px max(5%, calc((100% - 1120px)/2));
+  border: none;
+  background: linear-gradient(145deg,#153671,#030a1c);
+  color: #e9f1ff;
 }
-.brand {
-  font-weight: 600;
-  color: white;
-  margin-top: 18px;
+.legal-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+.legal-links a { display: inline-flex; align-items: center; min-height: 44px; color: #e9f1ff; text-decoration: none; }
+.legal-links a:hover { color: #9fd4ff; }
+@media(max-width: 760px) {
+  .legal-header { top: 10px; padding: 7px 8px 7px 14px; }
+  .legal-logo { font-size: 21px; }
+  .legal-logo span { width: 31px; }
+  .legal-back { font-size: 12px; padding: 10px 13px; gap: 8px; }
+  .legal article { border-radius: 22px; }
+  .legal-footer { padding: 32px 5%; }
 }
-p a {
-  color: #7edaff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-header a {
-  font-size: 14px;
+@media (max-width: 560px) {
+  .legal-footer { flex-direction: column; gap: 12px; padding: 28px 4% 20px; }
+  .legal-links { justify-content: center; gap: 0 4vw; }
+  .legal article { padding: 24px 5vw; margin: 22px auto; }
+  .legal-back { min-height: 44px; }
 }
 </style>

@@ -3,9 +3,7 @@ On Demand Web Services
 Eray Öztürk
 Römersthalgasse 6, 1110 Wien, Österreich
 Unternehmensgegenstand: Werbeagentur
-UID-Nummer: Wird noch veröffentlicht
-GLN: Wird noch veröffentlicht
-GISA: Wird noch veröffentlicht
+GISA-Zahl: 37382018
 Tel.: +43 699 10922531
 E-Mail: office@etwodigital.at
 Mitglied bei: WKO
