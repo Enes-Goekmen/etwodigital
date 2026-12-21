@@ -4,6 +4,7 @@ import { useSession } from "../services/api";
 import { mountLanding } from "../landing/interactions.js";
 import markup from "../landing/markup.html?raw";
 import stylesheet from "../landing/site.css?raw";
+import icons from "../landing/icons.css?raw";
 import "../landing/font.css";
 
 const host = ref<HTMLDivElement>();
@@ -22,7 +23,7 @@ onMounted(() => {
   // changing the employee CRM and protects the design from the CRM's styles.
   const shadow = host.value.attachShadow({ mode: "open" });
   const style = document.createElement("style");
-  style.textContent = stylesheet;
+  style.textContent = icons + "\n" + stylesheet;
   const page = document.createElement("div");
   page.className = "landing-document";
   page.innerHTML = markup;

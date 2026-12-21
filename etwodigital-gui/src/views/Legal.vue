@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, watchEffect } from "vue";
 import "../landing/font.css";
+import "../landing/icons.css";
 import source from "../impressum.txt?raw";
 
 const props = defineProps<{ imprint?: boolean }>();
@@ -19,7 +20,7 @@ onUnmounted(() => {
   <main class="legal">
     <header class="legal-header">
       <RouterLink to="/" class="legal-logo" aria-label="e2 Digital"><span aria-hidden="true"></span>digital</RouterLink>
-      <RouterLink to="/" class="legal-back">Zur Startseite <b>↗</b></RouterLink>
+      <RouterLink to="/" class="legal-back">Zur Startseite <b><i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i></b></RouterLink>
     </header>
     <div class="legal-hero">
       <span class="legal-chip">e2 Digital · Rechtliches</span>
@@ -266,11 +267,14 @@ onUnmounted(() => {
 .legal-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
 .legal-links a { display: inline-flex; align-items: center; min-height: 44px; color: #e9f1ff; text-decoration: none; }
 .legal-links a:hover { color: #9fd4ff; }
+.legal-back b { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #d6e8ff; color: #1768d9; }
+.legal-back b .public-icon { width: 15px; height: 15px; }
 @media(max-width: 760px) {
-  .legal-header { top: 10px; padding: 7px 8px 7px 14px; }
+  .legal { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .legal-header { top: max(10px, env(safe-area-inset-top, 0px) + 6px); width: calc(100% - 24px); padding: 6px 7px 6px 12px; background: linear-gradient(125deg,#142c53eb,#152c50d9); }
   .legal-logo { font-size: 21px; }
   .legal-logo span { width: 31px; }
-  .legal-back { font-size: 12px; padding: 10px 13px; gap: 8px; }
+  .legal-back { font-size: 12px; padding: 7px 9px 7px 13px; gap: 7px; min-height: 42px; white-space: nowrap; background: linear-gradient(135deg,#fff,#e3f0ff); color: #0e3471; }
   .legal article { border-radius: 22px; }
   .legal-footer { padding: 32px 5%; }
 }

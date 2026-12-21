@@ -15,7 +15,7 @@ const setTimeout=(cb,ms)=>{if(!alive)return 0;const timer=window.setTimeout(()=>
 const clearTimeout=timer=>{window.clearTimeout(timer);timers.delete(timer)};
 
 const $=q=>root.querySelector(q),id=q=>byId(q)
-function menu(open){$('.links').classList.toggle('show',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').textContent=open?'✕':'☰'}$('.menu').onclick=()=>menu(!$('.links').classList.contains('show'));$('.links').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+function menu(open){$('.links').classList.toggle('show',open);$('.menu').setAttribute('aria-expanded',open);$('.menu').setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');$('.menu').innerHTML=open?'<i class="public-icon" data-icon="close" aria-hidden="true"></i>':'<i class="public-icon" data-icon="menu" aria-hidden="true"></i>'}$('.menu').onclick=()=>menu(!$('.links').classList.contains('show'));$('.links').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const c=$('canvas'),ctx=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches
 function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}
 resize();addEventListener('resize',resize)
@@ -28,7 +28,7 @@ const marks=["/landing/asset-11.png","/landing/asset-12.png","/landing/asset-13.
 const services=[['Webdesign','Wir planen die Seitenstruktur, gestalten die Oberfläche und optimieren den Weg zur Anfrage.','M3 4H21V20H3ZM3 9H21M9 10V20'],['Webshops','Von der ersten Produktansicht bis zur Zahlung gestalten wir den Einkauf auf jedem Gerät.','M4 8H20L22 21H2ZM8 10V6a4 4 0 0 1 8 0v4'],['App-Entwicklung','Wir skizzieren die wichtigsten Abläufe und entwickeln daraus einen klickbaren Prototyp und deine App.','M6 2H18V22H6ZM10 18H14'],['Social Media Marketing','Wir planen Themen, drehen Reels und betreuen deine Kampagnen.','M3 5H16V19H3ZM16 10L22 6V18L16 14Z'],['Branding & Design','Wir entwerfen Logo, Farben und Typografie für einen wiedererkennbaren Auftritt.','M12 2L22 8L12 14L2 8ZM2 13L12 19L22 13M2 17L12 23L22 17'],['SEO','Wir prüfen Suchanfragen, Seiteninhalte und Technik, damit Kunden dein Angebot leichter finden.','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22'],['Hosting & Wartung','Wir kümmern uns um Updates, Backups und den laufenden Betrieb deiner Website.','M2 3H22V10H2ZM2 14H22V21H2ZM6 6H8M6 17H8'],['Website-Redesign','Wir überarbeiten Navigation, Texte und Gestaltung und erhalten bestehende Inhalte, die gut funktionieren.','M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9'],['ERP-Software','Unser ERP-System für Autohäuser: Deine Kunden lassen ihr Fahrzeug online bewerten. Teste es in der Live-Demo.','M3 3H10V12H3ZM14 3H21V8H14ZM14 12H21V21H14ZM3 16H10V21H3Z']]
 const strokeIcon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
 let pos=2;const posts=[[2,'Suit up.'],[6,'Kundenfeedback',1],[5,'Der Weg zum Gastronomen',0],[1,'Bridal Edit'],[3,'Street Dogs']]
-function slide(d){const R=$('.reels'),before=new Map([...R.children].map(el=>[el.dataset.i,el.getBoundingClientRect()]));pos=(pos+d+5)%5;R.innerHTML=posts.map((_,j)=>{let i=(pos+j+3)%5,[a,title,v]=posts[i];return '<button class="phone" data-i="'+i+'"><img src="'+assets[a]+'" alt=""><span>'+(v!=null?'▶<br>':'')+title+'</span></button>'}).join('');if(!d||still)return;R.classList.add('ready');[...R.children].forEach(el=>{const a=before.get(el.dataset.i);if(!a)return;const b=el.getBoundingClientRect(),sp=b.width/el.offsetWidth,dx=(a.left+a.width/2-b.left-b.width/2)/sp;if(Math.abs(dx)*sp>b.width*2.6)el.animate([{opacity:0,transform:'translateX('+d*40+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'});else el.animate([{transform:'translateX('+dx+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.23,1,.32,1)'})})}slide(0)
+function slide(d){const R=$('.reels'),before=new Map([...R.children].map(el=>[el.dataset.i,el.getBoundingClientRect()]));pos=(pos+d+5)%5;R.innerHTML=posts.map((_,j)=>{let i=(pos+j+3)%5,[a,title,v]=posts[i];return '<button class="phone" data-i="'+i+'"><img src="'+assets[a]+'" alt=""><span>'+(v!=null?'<i class="public-icon" data-icon="play" aria-hidden="true"></i><br>':'')+title+'</span></button>'}).join('');if(!d||still)return;R.classList.add('ready');[...R.children].forEach(el=>{const a=before.get(el.dataset.i);if(!a)return;const b=el.getBoundingClientRect(),sp=b.width/el.offsetWidth,dx=(a.left+a.width/2-b.left-b.width/2)/sp;if(Math.abs(dx)*sp>b.width*2.6)el.animate([{opacity:0,transform:'translateX('+d*40+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'});else el.animate([{transform:'translateX('+dx+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.23,1,.32,1)'})})}slide(0)
 $('.arrows button:first-child').onclick=()=>slide(-1);$('.arrows button:last-child').onclick=()=>slide(1);$('.reels').onclick=e=>{const el=e.target.closest('[data-i]');if(el)showPost(+el.dataset.i)};$('dialog .round').onclick=()=>$('dialog').close()
 function showPost(i){const [a,title,v]=posts[i];id('media').innerHTML=v!=null?'<video playsinline controls autoplay src="'+clips[v]+'"></video>':'<img alt="'+title+'" src="'+assets[a]+'">';$('dialog').showModal()}$('dialog').onclose=()=>setTimeout(()=>{if(!$('dialog').open)id('media').replaceChildren()},200)
 function swipe(q,fn){let x;$(q).addEventListener('touchstart',e=>x=e.touches[0].clientX);$(q).addEventListener('touchend',e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>50)fn(dx>0?1:-1)})}swipe('.reels',slide)
@@ -74,7 +74,7 @@ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',sch
 
 (()=>{
 const f=root.querySelector('.book form'),book=f.parentNode,topbox=document.createElement('div'),action=document.createElement('a'),wide=matchMedia('(min-width:1000px)'),anchors=[...root.querySelectorAll('a[href="#termin"]')]
-topbox.id='topbook';topbox.innerHTML='<small>Terminwunsch · Bestätigung folgt persönlich</small>';action.className='btn';action.href='#topbook';action.innerHTML='Erstgespräch planen <b>↑</b>'
+topbox.id='topbook';topbox.innerHTML='<small>Terminwunsch · Bestätigung folgt persönlich</small>';action.className='btn';action.href='#topbook';action.innerHTML='Erstgespräch planen <b><i class="public-icon" data-icon="arrow-up" aria-hidden="true"></i></b>'
 function changeLayout(){
 if(wide.matches){root.querySelector('.ridge').before(topbox);topbox.prepend(f);book.append(action)}
 else{book.append(f);action.remove();topbox.remove()}
@@ -90,7 +90,7 @@ const f=root.querySelector('form'),get=q=>f.querySelector(q),fields=[...f.queryS
 ticket.hidden=true;ticket.querySelector('button').remove()
 f.classList.add('flow')
 const block=document.createElement('div')
-block.innerHTML='<div class="split"><small>Erstgespräch · 30 Min.</small><small id="step"></small></div><div class="progress"><i></i><i></i><i></i></div><h3 tabindex="-1" aria-live="polite"></h3><div class="pages"><div class="widget first"></div><div class="second"></div><div class="third"><div class="review"></div></div></div><div class="controls"><button type="button" class="back">← Zurück</button><button type="button" class="btn forward"></button></div>'
+block.innerHTML='<div class="split"><small>Erstgespräch · 30 Min.</small><small id="step"></small></div><div class="progress"><i></i><i></i><i></i></div><h3 tabindex="-1" aria-live="polite"></h3><div class="pages"><div class="widget first"></div><div class="second"></div><div class="third"><div class="review"></div></div></div><div class="controls"><button type="button" class="back"><i class="public-icon" data-icon="arrow-left" aria-hidden="true"></i> Zurück</button><button type="button" class="btn forward"></button></div>'
 f.prepend(block)
 get('.first').append(options);get('.second').append(cal,time)
 fields.forEach((v,i)=>{const label=document.createElement('label');label.textContent=['Dein Name *','E-Mail-Adresse *','Telefonnummer (optional)'][i];v.placeholder='';label.append(v);get('.third').append(label)})
@@ -111,7 +111,7 @@ get('.review').textContent=get('#choice').textContent+' · '+get('#summary').tex
 Array.from(get('.pages').children).forEach((el,i)=>el.hidden=s!==i)
 f.querySelectorAll('.progress i').forEach((el,i)=>el.classList.toggle('filled',i<=s))
 get('.back').hidden=!s
-get('.forward').textContent=['Weiter zur Terminauswahl →','Weiter zu deinen Daten →','Termin anfragen ↗'][s]
+get('.forward').innerHTML=['Weiter zur Terminauswahl <i class="public-icon" data-icon="arrow-right" aria-hidden="true"></i>','Weiter zu deinen Daten <i class="public-icon" data-icon="arrow-right" aria-hidden="true"></i>','Termin anfragen <i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i>'][s]
 get('#notice').textContent=''
 fields.forEach(v=>v.disabled=s!==2)
 if(shown&&dir&&!calm.matches){const ease='cubic-bezier(.23,1,.32,1)',h1=f.offsetHeight;get('.pages').children[s].animate([{opacity:0,transform:'translateX('+dir*18+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:ease});if(h0!==h1)f.animate([{height:h0+'px'},{height:h1+'px'}],{duration:260,easing:ease})}
@@ -142,7 +142,7 @@ const cases=[
 const box=root.querySelector('.offerGrid'),q=id('moreFinder'),cta=id('showOffers')
 function icon(i){return '<div class="agIcon">'+strokeIcon(services[i][2])+'</div>'}
 function openView(markup,topic){
-dialog.innerHTML='<button class="round" aria-label="Schließen">×</button>'+markup+'<button class="action ask">Erstgespräch vereinbaren</button>'
+dialog.innerHTML='<button class="round" aria-label="Schließen"><i class="public-icon" data-icon="close" aria-hidden="true"></i></button>'+markup+'<button class="action ask">Erstgespräch vereinbaren</button>'
 dialog.querySelector('.round').onclick=()=>dialog.close();dialog.querySelector('.ask').onclick=()=>{dialog.close();while(!$('.back').hidden)$('.back').click();oi=topic;render();$(innerWidth>=1000?'#topbook':'#termin').scrollIntoView()}
 if(!dialog.open)dialog.showModal();dialog.scrollTop=0
 }
@@ -158,10 +158,10 @@ const logos=marks.map((m,i)=>'<a class="l'+i+'" href="#case'+i+'" aria-label="'+
 const set='<div class="logoset">'+logos+logos.replaceAll('<a ','<a tabindex="-1" aria-hidden="true" ')+'</div>'
 $('.track').innerHTML=set+set.replaceAll('<a ','<a tabindex="-1" aria-hidden="true" ')
 function picture(i){const [name,desc,title,action,bg,ink,fg,accent,img]=work[i]
-return '<div class="mock m'+i+'" style="--ink:'+ink+';--fg:'+fg+';--accent:'+accent+'"><div class="device">'+(shots[i]?'<div class="screen shot"><img src="'+shots[i]+'" alt="Startseite von '+name+'"></div>':i<2?'<div class="screen '+(i?'fashion':'')+'"><img src="'+assets[img]+'" alt=""><strong>'+name+'</strong><h3>'+title+'</h3><span>'+action+'　↗</span></div>':'<div class="screen marked"><img class="clientmark" src="'+marks[i]+'" alt=""><p>'+name+'</p><span>'+action+'　↗</span></div>')+'</div></div>'}
+return '<div class="mock m'+i+'" style="--ink:'+ink+';--fg:'+fg+';--accent:'+accent+'"><div class="device">'+(shots[i]?'<div class="screen shot"><img src="'+shots[i]+'" alt="Startseite von '+name+'"></div>':i<2?'<div class="screen '+(i?'fashion':'')+'"><img src="'+assets[img]+'" alt=""><strong>'+name+'</strong><h3>'+title+'</h3><span>'+action+'　<i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i></span></div>':'<div class="screen marked"><img class="clientmark" src="'+marks[i]+'" alt=""><p>'+name+'</p><span>'+action+'　<i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i></span></div>')+'</div></div>'}
 function showCase(i){openView(picture(i)+'<h3>'+cases[i][0]+'</h3><p>'+cases[i][7]+'</p>',0)}
-cases.forEach(([brand,title,intro,m,n,o,r],i)=>{const url=caseUrls[i],host=url&&url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');let item=document.createElement(url?'a':'button');item.className='casestudy';item.id='case'+i;if(url){item.href=url;item.target='_blank';item.rel='noopener'}const soon=caseSoon.includes(i);if(soon)item.classList.add('soon');item.innerHTML=(soon?picture(i).replace('<div class="device">','<span class="soonTag">Coming soon</span><div class="device">'):picture(i))+'<div class="caseInfo"><small>'+brand+' · '+(soon?'Coming soon':url?'Case Study':'Designkonzept')+'</small><h3>'+title+'</h3><p>'+intro+'</p>'+(url?'<span class="caseGo">'+host+' <b>↗</b></span>':'')+'</div><div class="caseFoot"><div><b>'+m+'</b>'+n+'</div><div><b>'+o+'</b>'+r+'</div></div>';if(!url)item.onclick=()=>showCase(i);root.querySelectorAll('.caseCol')[i%2].append(item)})
-id('allCases').onclick=()=>{openView('<h3>Alle Projekte</h3>'+cases.map((a,i)=>caseUrls[i]?'<a class="caseLink" href="'+caseUrls[i]+'" target="_blank" rel="noopener">'+a[0]+' ↗</a>':'<button class="caseLink" data-i="'+i+'">'+a[0]+(caseSoon.includes(i)?' · Coming soon':' ↗')+'</button>').join(''),0);dialog.querySelectorAll('button.caseLink').forEach(el=>el.onclick=()=>showCase(+el.dataset.i))}
+cases.forEach(([brand,title,intro,m,n,o,r],i)=>{const url=caseUrls[i],host=url&&url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');let item=document.createElement(url?'a':'button');item.className='casestudy';item.id='case'+i;if(url){item.href=url;item.target='_blank';item.rel='noopener'}const soon=caseSoon.includes(i);if(soon)item.classList.add('soon');item.innerHTML=(soon?picture(i).replace('<div class="device">','<span class="soonTag">Coming soon</span><div class="device">'):picture(i))+'<div class="caseInfo"><small>'+brand+' · '+(soon?'Coming soon':url?'Case Study':'Designkonzept')+'</small><h3>'+title+'</h3><p>'+intro+'</p>'+(url?'<span class="caseGo">'+host+' <b><i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i></b></span>':'')+'</div><div class="caseFoot"><div><b>'+m+'</b>'+n+'</div><div><b>'+o+'</b>'+r+'</div></div>';if(!url)item.onclick=()=>showCase(i);root.querySelectorAll('.caseCol')[i%2].append(item)})
+id('allCases').onclick=()=>{openView('<h3>Alle Projekte</h3>'+cases.map((a,i)=>caseUrls[i]?'<a class="caseLink" href="'+caseUrls[i]+'" target="_blank" rel="noopener">'+a[0]+' <i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i></a>':'<button class="caseLink" data-i="'+i+'">'+a[0]+(caseSoon.includes(i)?' · Coming soon':' <i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i>')+'</button>').join(''),0);dialog.querySelectorAll('button.caseLink').forEach(el=>el.onclick=()=>showCase(+el.dataset.i))}
 const io=new ScopedIntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();root.querySelectorAll('.metric b').forEach(n=>{const target=+n.textContent,start=performance.now();function count(t){let p=Math.min(1,(t-start)/1250);n.textContent=Math.round(target*(1-(1-p)**3));if(p<1)requestAnimationFrame(count)}if(!still)requestAnimationFrame(count)})});$('.nums')&&io.observe($('.nums'))
 })()
 
@@ -182,11 +182,11 @@ const io=new ScopedIntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
 root.querySelectorAll('#agency .casestudy').forEach(c=>io.observe(c))
 // "Ansehen"-Kreis folgt der Maus mit Nachlauf
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm.matches){
- const dot=document.createElement('div');dot.id='viewDot';dot.textContent='Ansehen';root.append(dot)
+ const dot=document.createElement('div');dot.id='viewDot';dot.innerHTML='Ansehen';root.append(dot)
  let x=0,y=0,tx=0,ty=0,raf=0,on=false
  const tick=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;dot.style.transform='translate3d('+x+'px,'+y+'px,0)';raf=(on||Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0}
  root.querySelectorAll('#agency .casestudy .mock').forEach(m=>{
-  m.addEventListener('pointerenter',e=>{dot.textContent=m.closest('a')?'Website ↗':'Ansehen';if(!on&&!raf){x=tx=e.clientX;y=ty=e.clientY}on=true;dot.classList.add('on');if(!raf)raf=requestAnimationFrame(tick)})
+  m.addEventListener('pointerenter',e=>{dot.innerHTML=m.closest('a')?'Website <i class="public-icon" data-icon="arrow-up-right" aria-hidden="true"></i>':'Ansehen';if(!on&&!raf){x=tx=e.clientX;y=ty=e.clientY}on=true;dot.classList.add('on');if(!raf)raf=requestAnimationFrame(tick)})
   m.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY})
   m.addEventListener('pointerleave',()=>{on=false;dot.classList.remove('on')})
  })

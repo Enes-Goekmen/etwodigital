@@ -41,7 +41,7 @@
 #agency p{color:#babec9;line-height:1.55}
 #agency .badge,.caseInfo small{display:inline-block;background:#ffffff0b;border-radius:20px;padding:6px 12px;color:var(--ice);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
 #agency .action,#caseView .action{background:linear-gradient(110deg,#8fcaff,#5697ff);border-radius:40px;padding:14px 20px;display:inline-flex;align-items:center;justify-content:space-between;gap:25px;color:#07132b;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.01em}
-#agency .action:after,#caseView .action:after{content:'↗';font-size:18px;line-height:1}
+#agency .action:after,#caseView .action:after{content:'';font-size:18px;line-height:1}
 #agency #leistungen,#agency #projekte{background:transparent;color:inherit;width:var(--max);margin:auto;position:relative;overflow:visible}
 #agency #leistungen{padding:125px 0 0}
 #agency #leistungen:before,#agency #projekte:before{content:'';position:absolute;inset:0 -5% auto;height:1100px;background:radial-gradient(ellipse 49% 49% at center,#171b23 94%,transparent 99%) 0 0/72px 238px;mask-image:radial-gradient(ellipse at center,black,transparent 71%);opacity:.6;pointer-events:none}
@@ -54,7 +54,7 @@
 .offer h3{font-size:clamp(23px,2vw,32px);margin:18px 0 40px}
 .offer p{max-width:450px;font-size:16px;margin-top:auto}
 .offer strong{font-size:12px;text-transform:uppercase;margin-top:22px;font-weight:550;letter-spacing:.02em}
-.offer strong:after{content:' ↗';color:var(--ice);margin-left:8px}
+.offer strong:after{content:'';color:var(--ice);margin-left:8px}
 .agIcon{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#ffffff0c;color:var(--ice)}
 .agIcon svg{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;width:59%}
 #agency [hidden]{display:none}
@@ -85,7 +85,7 @@
 #agency .proofs p{color:#d7dfef}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:26px auto 0}
 .tags span{border-radius:40px;background:#ffffff10;padding:10px 17px;font-size:14px}
-.tags span:before{content:'✳';margin-right:9px;color:var(--ice)}
+.tags span:before{content:'';margin-right:9px;color:var(--ice)}
 #agency #projekte{padding:34px 0 110px;text-align:center}
 #agency #projekte:before{height:100%;mask-image:linear-gradient(transparent,#000 30%,transparent 94%)}
 .caselist{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2.5%;margin:55px 0 0;text-align:left}
@@ -325,7 +325,7 @@ canvas{mask-image:linear-gradient(to bottom,#000 5%,transparent 26%,transparent 
 #agency .track{will-change:transform}
 @media(min-width:761px) and (max-width:1070px){nav .links{gap:10px;font-size:11px}}
 
-#agency #leistungen h2{font-size:clamp(36px,4vw,63px);font-weight:550;letter-spacing:-.06em;line-height:1.08}.logoset:before{content:"✳";display:grid;place-items:center;background:#1a1b1f;border-radius:28px;width:118px;height:112px;margin-right:12px;color:#b9b9b9;font-size:64px}@media(max-width:760px){.logoset:before{width:88px;height:88px;font-size:44px}}
+#agency #leistungen h2{font-size:clamp(36px,4vw,63px);font-weight:550;letter-spacing:-.06em;line-height:1.08}.logoset:before{content:"";display:grid;place-items:center;background:#1a1b1f;border-radius:28px;width:118px;height:112px;margin-right:12px;color:#b9b9b9;font-size:64px}@media(max-width:760px){.logoset:before{width:88px;height:88px;font-size:44px}}
 
 .landing-document,main{background:#f2f7ff;color:#12294b}
 #agency{background:linear-gradient(#b8e3ff,#e2f1ff 300px,#eff6ff 20%,#e0efff 43%,#eff6ff 67%,#f2f7ff);--ice:#255eb6;--card:#fafdffcc;color:#10294c}
@@ -379,7 +379,7 @@ canvas{mask-image:linear-gradient(to bottom,#000 5%,transparent 26%,transparent 
 #faq details{margin-bottom:15px;border-radius:24px}
 #faq summary{list-style:none;padding:17px 20px 17px 26px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:clamp(16px,1.5vw,20px);font-weight:550;line-height:1.4;gap:14px}
 #faq summary::-webkit-details-marker{display:none}
-#faq summary:after{content:'↘';display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:12px;background:#d7e9ff;color:#1a5ec2;transition:.3s}
+#faq summary:after{content:'';display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:12px;background:#d7e9ff;color:#1a5ec2;transition:.3s}
 #faq details[open] summary:after{transform:rotate(-90deg);background:#266acb;color:white}
 #faq p{padding:0 75px 24px 26px;animation:up .28s}
 #termin.dark{background:linear-gradient(#d1e5ff,#b9d8ff);color:#112b51}
@@ -582,7 +582,7 @@ small,.badge,.skyTag,.eyebrow,.action,.offer strong,.label.glass{letter-spacing:
  transition:transform .18s var(--ios-spring),background-color .18s ease,opacity .18s ease!important;-webkit-tap-highlight-color:transparent}
 .action,.bluebtn{background:var(--ios-blue)!important;background-image:none!important;color:#fff!important;border:0!important;
  box-shadow:0 1px 1px rgba(0,40,120,.12),0 8px 20px -8px rgba(10,108,255,.55)!important;padding:13px 20px!important}
-.action:after{content:' ›';font-weight:500;opacity:.85}
+.action:after{content:'';font-weight:500;opacity:.85}
 .btn:not(.glass):not(.bluebtn){background:#fff!important;color:#0a0a0f!important;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px -8px rgba(0,30,80,.35)!important;border:0!important}
 .btn.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.24)!important;color:#fff!important}
 .btn b{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;border-radius:50%;font-size:12px;background:rgba(10,108,255,.12);color:var(--ios-blue)}
@@ -673,7 +673,7 @@ section#autohaus.erpSec{background:transparent!important;padding:clamp(40px,6vw,
 .erpText p{color:#c9dbf5;font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:520px;margin:0}
 .erpList{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:11px}
 .erpList li{display:flex;align-items:center;gap:11px;color:#e8f1ff;font-size:15px;font-weight:500}
-.erpList li:before{content:'✓';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+.erpList li:before{content:'';flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
   background:#0a6cff;color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 4px #0a6cff33}
 .erpBtns{display:flex;gap:10px;flex-wrap:wrap}
 .erpVisual{position:relative}
@@ -735,3 +735,158 @@ section#autohaus.erpSec{background:transparent!important;padding:clamp(40px,6vw,
 
 /* Functional additions to the supplied design. */
 .flow .consent-row{display:flex;align-items:flex-start;gap:8px;line-height:1.45;font-size:12px;margin:12px 0 0}.flow .consent-row input[type=checkbox]{appearance:auto;flex:none;width:16px;height:16px;margin:2px 0 0;padding:0;accent-color:#0a6cff}.flow .consent-row a{color:#a6e3ff;text-decoration:underline}.flow .controls button:disabled{opacity:.55;cursor:wait}.flow #notice[data-error=true]{color:#ffb7bd}.flow .honeypot{display:none!important}.flow .third .appointment-note{font-size:12px;color:#c5defc;margin:12px 0 0}.flow .third textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid #ffffff24;background:#ffffff0c;color:#fff;border-radius:12px;font:inherit;resize:vertical;min-height:66px}.landing-document [hidden]{display:none!important}#stimmen .hint{display:block!important}.landing-document #start{scroll-margin-top:0}
+
+/* Consistent vectors in public controls, including dynamically rendered views. */
+.btn b .public-icon,.caseGo b .public-icon {width:14px;height:14px}
+.arrows button,.round {display:inline-grid;place-items:center}
+.arrows button .public-icon,.round .public-icon {width:20px;height:20px}
+.flow #prev,.flow #next {display:inline-grid;place-items:center;vertical-align:middle}
+.flow #prev .public-icon,.flow #next .public-icon {width:17px;height:17px}
+.flow .controls .back,.flow .controls .forward {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.flow .controls .forward .public-icon {width:16px;height:16px}
+.phone span .public-icon[data-icon="play"] {width:24px;height:24px;margin-bottom:3px}
+.say .stars {display:flex;align-items:center;gap:3px;letter-spacing:0}
+.say .stars .public-icon {width:15px;height:15px}
+.say.focused .stars {justify-content:center}
+#fuss .fbar a[href="#start"] {display:inline-flex;align-items:center;gap:5px}
+.action:after,#agency .action:after,#caseView .action:after,.offer strong:after,.tags span:before {
+  content:"";display:inline-block;flex:none;width:16px;height:16px;vertical-align:-3px;
+  background-color:currentColor;
+  -webkit-mask:var(--public-arrow-up-right) center / contain no-repeat;
+  mask:var(--public-arrow-up-right) center / contain no-repeat;
+}
+.offer strong:after {width:14px;height:14px;margin-left:7px;color:var(--ice)}
+.tags span:before {
+  width:14px;height:14px;
+  -webkit-mask-image:var(--public-sparkle);mask-image:var(--public-sparkle);
+}
+.logoset:before {
+  content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238196ae' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.9 4.9l14.2 14.2m0-14.2L4.9 19.1'/%3E%3C/svg%3E");
+  background-size:48px 48px;background-position:center;background-repeat:no-repeat;
+}
+.erpList li:before {
+  content:"";background:#0a6cff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+#faq summary:after {content:none;display:none}
+#faq .faq-toggle {
+  display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:12px;
+  background:#d7e9ff;color:#1a5ec2;transition:background-color .2s ease,color .2s ease;
+}
+#faq .faq-toggle .public-icon {width:19px;height:19px;transition:transform .25s var(--ease-out)}
+#faq details[open] .faq-toggle {background:#266acb;color:#fff}
+#faq details[open] .faq-toggle .public-icon {transform:rotate(180deg)}
+
+/* Compact, touch-friendly mobile navigation; the desktop header stays as designed. */
+@media(max-width:760px) {
+  .landing-document {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .landing-document button {-webkit-appearance:none;appearance:none}
+  .landing-document input:not([type="checkbox"]),.landing-document textarea {-webkit-appearance:none;appearance:none}
+  .landing-document button:focus-visible,.landing-document a:focus-visible {outline:2px solid #80caff;outline-offset:3px}
+  nav {
+    top:max(10px,env(safe-area-inset-top,0px) + 6px);
+    width:calc(100% - 24px);min-height:58px;
+    display:grid;grid-template-columns:minmax(0,1fr) max-content 42px;
+    gap:8px;padding:6px 7px 6px 12px;
+    background:linear-gradient(125deg,#142c53eb,#152c50d9);
+    border:1px solid #9dbcf94d;box-shadow:0 12px 30px #00102c45;
+    -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  }
+  nav .logo {justify-self:start;gap:8px;font-size:20px;white-space:nowrap;min-width:0;line-height:1}
+  nav .logo .icon {width:32px;flex:none}
+  nav .nav-cta {
+    margin:0;min-height:42px;padding:7px 9px 7px 13px;
+    gap:7px;white-space:nowrap;font-size:12px!important;font-weight:650!important;
+    background:linear-gradient(135deg,#fff,#e3f0ff);color:#0e3471;
+    border:1px solid #f1f8ff;box-shadow:0 4px 14px #76baff26;
+  }
+  nav .nav-cta b {display:inline-grid;width:24px;height:24px;margin:0;background:#d6e8ff;color:#1768d9;flex:none}
+  nav .nav-cta b .public-icon {width:15px;height:15px}
+  nav .menu {
+    display:inline-grid;place-items:center;width:42px;height:42px;padding:0;
+    border:1px solid #a4c7fb38;border-radius:50%;background:#ffffff0d;color:#e9f4ff;
+    -webkit-tap-highlight-color:transparent;
+  }
+  nav .menu .public-icon {width:22px;height:22px}
+  nav .menu[aria-expanded="true"] {background:#ffffff20;border-color:#a4c7fb70}
+  nav .links.show {
+    top:calc(100% + 9px);left:0;width:100%;padding:10px;
+    gap:3px;background:#10264bee;border:1px solid #9dbcf94d;border-radius:24px;
+    box-shadow:0 16px 36px #00102c5c;
+    -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  }
+  nav .links.show a {display:block;padding:13px 15px;border-radius:14px;font-size:14px;min-height:44px}
+  nav .links.show a:active {background:#ffffff12}
+  .arrows button {width:44px;height:44px}
+  .flow #prev,.flow #next {min-width:44px;min-height:44px;padding:0;border-radius:12px}
+  .flow .third textarea,.flow .third input:not([type="checkbox"]) {font-size:16px}
+  .flow .consent-row input[type="checkbox"] {-webkit-appearance:none;appearance:none;width:18px;height:18px;border:1px solid #9dbcf9;border-radius:5px;background:#ffffff0d;cursor:pointer}
+  .flow .consent-row input[type="checkbox"]:checked {border-color:#0a6cff;background:#0a6cff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center / 14px 14px no-repeat}
+  .flow .consent-row input[type="checkbox"]:focus-visible {outline:2px solid #80caff;outline-offset:3px}
+  #faq .faq-toggle {width:32px;height:32px}
+  #faq .faq-toggle .public-icon {width:17px;height:17px}
+  .logoset:before {background-size:35px 35px}
+  #fuss .fbar span:last-child {flex-wrap:wrap;gap:12px 20px}
+}
+@media(max-width:360px) {
+  nav {width:calc(100% - 16px);min-height:55px;gap:5px;padding:5px 6px 5px 10px;grid-template-columns:minmax(0,1fr) max-content 40px}
+  nav .logo {font-size:18px;gap:6px}
+  nav .logo .icon {width:29px}
+  nav .nav-cta {font-size:11.5px!important;padding:7px 7px 7px 10px;gap:5px}
+  nav .nav-cta b {width:21px;height:21px}
+  nav .nav-cta b .public-icon {width:13px;height:13px}
+  nav .menu {width:40px;height:40px}
+}
+
+/* Center presentation blocks on narrow screens, without changing desktop or forms. */
+@media(max-width:760px) {
+  #zahlen .zcard {text-align:center;padding:24px 18px}
+  #zahlen .zcard span,#zahlen .zcard small {text-wrap:balance}
+
+  #agency .serviceHead {justify-content:center;text-align:center}
+  #agency .offer {align-items:center;text-align:center;min-height:0;padding:26px 22px}
+  #agency .offer h3 {margin:16px 0 12px;text-wrap:balance}
+  #agency .offer p {margin:0 auto;text-wrap:pretty}
+  #agency .offer strong {margin-top:20px}
+  #agency .casestudy {text-align:center}
+  #agency .caseInfo {padding:22px 18px}
+  #agency .caseInfo h3 {max-width:none;margin-inline:auto;text-wrap:balance}
+  #agency .caseInfo p {text-wrap:pretty}
+  #agency .caseFoot {text-align:center}
+  #agency .caseFoot div {min-width:0;overflow-wrap:anywhere;line-height:1.45}
+  #agency .caseGo {max-width:100%;justify-content:center;flex-wrap:wrap;overflow-wrap:anywhere}
+
+  #autohaus .erpCard {justify-items:center;min-width:0}
+  #autohaus .erpText {width:100%;min-width:0;text-align:center}
+  #autohaus .erpText p {margin-inline:auto;text-wrap:pretty}
+  #autohaus .erpList {width:fit-content;max-width:100%;margin:24px auto 28px;text-align:left}
+  #autohaus .erpList li {align-items:flex-start;line-height:1.45}
+  #autohaus .erpBtns {flex-direction:column;align-items:center;justify-content:center}
+  #autohaus .erpBtns .btn {width:min(100%,290px);margin:0;text-align:center;min-height:48px}
+  #autohaus .erpText .erpNote {margin:18px auto 0}
+  #autohaus .erpVisual {width:100%;min-width:0}
+
+  #stimmen .say {text-align:center}
+  #stimmen .say:not(.bubble) {padding-top:54px}
+  #stimmen .say:not(.bubble) .face {right:50%;transform:translateX(50%)}
+  #stimmen .say .stars {justify-content:center}
+  #stimmen .say.bubble:after {left:calc(50% - 12px)}
+  #stimmen .wall .author {margin:22px auto 0;justify-content:center}
+
+  #termin .intro {text-align:center}
+  #termin .intro .eyebrow {
+    display:inline-flex;justify-content:center;max-width:100%;margin:0 auto 20px;
+    padding:7px 13px;border-radius:999px;background:var(--ios-tint);line-height:1.3;
+    text-align:center;
+  }
+  #termin .intro .eyebrow:before {display:none}
+  #termin .intro p {margin-inline:auto}
+
+  #fuss .fgrid {text-align:center;justify-items:center;gap:32px 12px}
+  #fuss .fbrand {width:100%;display:flex;flex-direction:column;align-items:center}
+  #fuss .fbrand p {max-width:300px;margin:14px auto 0;text-wrap:balance}
+  #fuss .fcol {width:100%;align-items:center}
+  #fuss .fcol:last-child {grid-column:1/-1}
+  #fuss .fcol a,#fuss .fcol span {max-width:100%;text-wrap:balance}
+  #fuss .fbar {align-items:center;text-align:center;gap:16px;margin-top:42px}
+  #fuss .fbar span:last-child {justify-content:center}
+}
