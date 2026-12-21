@@ -1,6 +1,7 @@
 package at.etwodigital.core.security;
 
 import org.springframework.context.annotation.*;
+import org.springframework.http.HttpMethod;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.*;
@@ -22,6 +23,8 @@ public class SecurityConfig {
         return http.authorizeHttpRequests(a -> a
                 .requestMatchers("/", "/index.html", "/assets/**", "/logo.png",
                         "/impressum", "/datenschutz", "/login", "/admin", "/admin/*").permitAll()
+                .requestMatchers(HttpMethod.GET, "/landing/**", "/favicon.svg").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/landing/**", "/favicon.svg").permitAll()
                 .requestMatchers("/api/token","/api/contact","/error").permitAll()
                 .anyRequest().hasRole("ADMIN"))
             .exceptionHandling(e -> e.authenticationEntryPoint((req,res,x) -> res.setStatus(401)))
