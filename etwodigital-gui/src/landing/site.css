@@ -86,7 +86,7 @@
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:26px auto 0}
 .tags span{border-radius:40px;background:#ffffff10;padding:10px 17px;font-size:14px}
 .tags span:before{content:'';margin-right:9px;color:var(--ice)}
-#agency #projekte{padding:34px 0 110px;text-align:center}
+#agency #projekte{padding:clamp(48px, 7vw, 104px) 0 110px;text-align:center}
 #agency #projekte:before{height:100%;mask-image:linear-gradient(transparent,#000 30%,transparent 94%)}
 .caselist{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2.5%;margin:55px 0 0;text-align:left}
 .caseCol:nth-child(2){padding-top:clamp(90px,11vw,168px)}

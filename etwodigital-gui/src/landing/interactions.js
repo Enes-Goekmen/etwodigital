@@ -22,15 +22,42 @@ resize();addEventListener('resize',resize)
 let last=-100
 function draw(t){if(!still&&c.offsetWidth)requestAnimationFrame(draw);if(scrollY>c.height||t-last<48)return;last=t;const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineWidth=2.6
 for(let x=6;x<w;x+=15)for(let y=8;y<h;y+=22){let u=x/w,v=y/h,r=Math.hypot((u-.5)*1.5,(v-.44)*.95),q=Math.min(1,Math.max(0,(r-.42)*3.6))*Math.min(1,v*6),b=(Math.sin(r*32+u*5-t*.00085+Math.sin(v*10+u*7+t*.00045)*2)+1)/2,k=.11+.89*Math.pow(b,4);if(q<.01)continue;ctx.strokeStyle='rgba(195,229,255,'+q*(.12+.78*k)+')';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+q*(4+11*k));ctx.stroke()}}draw(0)
-const assets=["/landing/asset-02.jpg","/landing/asset-03.jpg","/landing/asset-04.jpg","/landing/asset-05.jpg","/landing/asset-06.jpg","/landing/asset-07.jpg","/landing/asset-08.jpg"],clips=["/landing/reel-09.mp4","/landing/reel-10.mp4"]
+const assets=["/landing/asset-02.jpg","/landing/asset-03.jpg","/landing/asset-04.jpg","/landing/asset-05.jpg","/landing/asset-06.jpg","/landing/asset-07.jpg","/landing/asset-08.jpg"]
 const work=[['Street Dogs','Webdesign · Social Media','Street<br>Dogs.','Zum Menü','#ffbf9b','#120f10','white','#e44024',0],['White Fashion','Webshop · Terminbuchung','White<br>Fashion','Kollektion','#e7e2de','#f8f2ed','#352722','#75605a',1],['Schnitzel Zone','Designkonzept · Gastronomie','Schnitzel Zone','Speisekarte','#ffdc99','#100e02','white','#e5891b'],['Band-Amir','Designkonzept · Gastronomie','Band-Amir','Tisch reservieren','#bfcedc','#081625','white','#25687c'],['Huqqa Zone','Website · Tischreservierung','Huqqa<br>Zone','Tisch reservieren','#e8dcc8','#1c140f','#f6efe3','#a07a4c']]
 const marks=["/landing/asset-11.png","/landing/asset-12.png","/landing/asset-13.png","/landing/asset-14.png","/landing/asset-15.svg"]
 const services=[['Webdesign','Wir planen die Seitenstruktur, gestalten die Oberfläche und optimieren den Weg zur Anfrage.','M3 4H21V20H3ZM3 9H21M9 10V20'],['Webshops','Von der ersten Produktansicht bis zur Zahlung gestalten wir den Einkauf auf jedem Gerät.','M4 8H20L22 21H2ZM8 10V6a4 4 0 0 1 8 0v4'],['App-Entwicklung','Wir skizzieren die wichtigsten Abläufe und entwickeln daraus einen klickbaren Prototyp und deine App.','M6 2H18V22H6ZM10 18H14'],['Social Media Marketing','Wir planen Themen, drehen Reels und betreuen deine Kampagnen.','M3 5H16V19H3ZM16 10L22 6V18L16 14Z'],['Branding & Design','Wir entwerfen Logo, Farben und Typografie für einen wiedererkennbaren Auftritt.','M12 2L22 8L12 14L2 8ZM2 13L12 19L22 13M2 17L12 23L22 17'],['SEO','Wir prüfen Suchanfragen, Seiteninhalte und Technik, damit Kunden dein Angebot leichter finden.','M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22'],['Hosting & Wartung','Wir kümmern uns um Updates, Backups und den laufenden Betrieb deiner Website.','M2 3H22V10H2ZM2 14H22V21H2ZM6 6H8M6 17H8'],['Website-Redesign','Wir überarbeiten Navigation, Texte und Gestaltung und erhalten bestehende Inhalte, die gut funktionieren.','M3 10A9 9 0 0 1 19 6L21 9M21 3V9H15M21 14A9 9 0 0 1 5 18L3 15M3 21V15H9'],['ERP-Software','Unser ERP-System für Autohäuser: Deine Kunden lassen ihr Fahrzeug online bewerten. Teste es in der Live-Demo.','M3 3H10V12H3ZM14 3H21V8H14ZM14 12H21V21H14ZM3 16H10V21H3Z']]
 const strokeIcon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
-let pos=2;const posts=[[2,'Suit up.'],[6,'Kundenfeedback',1],[5,'Der Weg zum Gastronomen',0],[1,'Bridal Edit'],[3,'Street Dogs']]
-function slide(d){const R=$('.reels'),before=new Map([...R.children].map(el=>[el.dataset.i,el.getBoundingClientRect()]));pos=(pos+d+5)%5;R.innerHTML=posts.map((_,j)=>{let i=(pos+j+3)%5,[a,title,v]=posts[i];return '<button class="phone" data-i="'+i+'"><img src="'+assets[a]+'" alt=""><span>'+(v!=null?'<i class="public-icon" data-icon="play" aria-hidden="true"></i><br>':'')+title+'</span></button>'}).join('');if(!d||still)return;R.classList.add('ready');[...R.children].forEach(el=>{const a=before.get(el.dataset.i);if(!a)return;const b=el.getBoundingClientRect(),sp=b.width/el.offsetWidth,dx=(a.left+a.width/2-b.left-b.width/2)/sp;if(Math.abs(dx)*sp>b.width*2.6)el.animate([{opacity:0,transform:'translateX('+d*40+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'});else el.animate([{transform:'translateX('+dx+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.23,1,.32,1)'})})}slide(0)
+let pos=0
+const posts=[
+  ['09','Street Dogs'],
+  ['07','Helal Corn Dogs'],
+  ['04','20 % auf alles'],
+  ['18','Der längste Corn Dog'],
+  ['13','50 € Challenge']
+]
+function slide(d){const R=$('.reels'),before=new Map([...R.children].map(el=>[el.dataset.i,el.getBoundingClientRect()]));pos=(pos+d+5)%5;R.innerHTML=posts.map((_,j)=>{let i=(pos+j+3)%5,[clip,title]=posts[i];return '<button class="phone" data-i="'+i+'"><img loading="lazy" decoding="async" src="/landing/dogs-'+clip+'.jpg" alt=""><span><i class="public-icon" data-icon="play" aria-hidden="true"></i><br>'+title+'</span></button>'}).join('');if(!d||still)return;R.classList.add('ready');[...R.children].forEach(el=>{const a=before.get(el.dataset.i);if(!a)return;const b=el.getBoundingClientRect(),sp=b.width/el.offsetWidth,dx=(a.left+a.width/2-b.left-b.width/2)/sp;if(Math.abs(dx)*sp>b.width*2.6)el.animate([{opacity:0,transform:'translateX('+d*40+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'});else el.animate([{transform:'translateX('+dx+'px) scale('+a.width/b.width+')'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.23,1,.32,1)'})})}slide(0)
 $('.arrows button:first-child').onclick=()=>slide(-1);$('.arrows button:last-child').onclick=()=>slide(1);$('.reels').onclick=e=>{const el=e.target.closest('[data-i]');if(el)showPost(+el.dataset.i)};$('dialog .round').onclick=()=>$('dialog').close()
-function showPost(i){const [a,title,v]=posts[i];id('media').innerHTML=v!=null?'<video playsinline controls autoplay src="'+clips[v]+'"></video>':'<img alt="'+title+'" src="'+assets[a]+'">';$('dialog').showModal()}$('dialog').onclose=()=>setTimeout(()=>{if(!$('dialog').open)id('media').replaceChildren()},200)
+function showPost(i){
+  const [clip,title]=posts[i]
+  const video=document.createElement('video')
+  video.playsInline=true
+  video.controls=true
+  video.autoplay=true
+  video.setAttribute('aria-label',title)
+  video.poster='/landing/dogs-'+clip+'.jpg'
+  video.src='/landing/dogs-'+clip+'.mp4'
+  id('media').replaceChildren(video)
+  $('dialog').showModal()
+}
+$('dialog').onclose=()=>{
+  const video=id('media').querySelector('video')
+  if(video){
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+  }
+  setTimeout(()=>{if(!$('dialog').open)id('media').replaceChildren()},200)
+}
 function swipe(q,fn){let x;$(q).addEventListener('touchstart',e=>x=e.touches[0].clientX);$(q).addEventListener('touchend',e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>50)fn(dx>0?1:-1)})}swipe('.reels',slide)
 const times=['09:30','10:30','13:00','14:30','16:00','17:30'],opts=['Website / Shop','Mobile App','Branding','Social Media','SEO / Hosting','Redesign','Software / ERP'],today=new Date();today.setHours(0,0,0,0);let date=new Date(today),ti=1,oi=0
 function advance(){while([0,6].includes(date.getDay())||date<=today)date.setDate(date.getDate()+1)}advance()
